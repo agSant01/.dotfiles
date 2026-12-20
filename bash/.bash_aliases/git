@@ -21,9 +21,6 @@ alias gcb="git checkout -b"
 alias ga="git add"
 alias gbn="git symbolic-ref --quiet HEAD 2> /dev/null | sed -e 's/refs\/heads\///g'"
 
-# worktrees
-alias wtl="wt-list"
-
 untouchableBranches="main|master|devel|staging"
 gvmb() {
     gfp

@@ -166,3 +166,7 @@ esac
 # pnpm end
 . "$HOME/.cargo/env"
 . "/Users/gsantiago/.deno/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/gsantiago/.local/bin:$PATH"

@@ -9,6 +9,7 @@ addToPathFront "$BUN_INSTALL/bin"
 
 # GoLang
 addToPath "/usr/local/go/bin"
+addToPath "$HOME/go/bin"
 
 # Perl
 addToPathFront "$HOME/perl5/bin"

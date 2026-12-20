@@ -226,3 +226,7 @@ if [ -f $HOME/Downloads/google-cloud-sdk/path.zsh.inc ]; then . $HOME/Downloads/
 if [ -f $HOME/Downloads/google-cloud-sdk/completion.zsh.inc ]; then . $HOME/Downloads/google-cloud-sdk/completion.zsh.inc; fi
 
 _ZO_DOCTOR=0
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/gsantiago/.local/bin:$PATH"
