@@ -5,6 +5,9 @@ autoload -Uz compinit
 compinit
 # OPENSPEC:END
 
+# Docker Desktop CLI completions (must be on fpath before oh-my-zsh runs compinit)
+fpath=($HOME/.docker/completions $fpath)
+
 # Add deno completions to search path
 if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
 # If you come from bash you might have to change your $PATH.
@@ -75,20 +78,6 @@ zstyle ':omz:update' mode reminder  # just remind me to update when it's time
 # ZSH_CUSTOM=/path/to/new-custom-folder
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # in ~/.zshrc, before Oh My Zsh is sourced:
 ZSH_DOTENV_FILE=.dotenv
@@ -168,8 +157,6 @@ fi
 source "$HOME/.secrets"
 source "$HOME/.shared-rc.sh"
 
-# Generated for envman. Do not edit.
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
 #compdef gt
 ###-begin-gt-completions-###
 #
@@ -193,30 +180,11 @@ compdef _gt_yargs_completions gt
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=($HOME/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
 
 # 1Password completions if 1Password CLI is installed
 if command -v op &> /dev/null; then
   eval "$(op completion zsh)"
   compdef _op op
-fi
-
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=($HOME/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completion
-
-[ -s "$HOME/.deno/env" ] && . "$HOME/.deno/env"
-
-if [[ $(uname) -eq "Darwin" ]]; then
-  eval "$(zoxide init zsh)"
-else
-  eval "$(zoxide init bash)"
 fi
 
 # The next line updates PATH for the Google Cloud SDK.
@@ -225,8 +193,5 @@ if [ -f $HOME/Downloads/google-cloud-sdk/path.zsh.inc ]; then . $HOME/Downloads/
 # The next line enables shell command completion for gcloud.
 if [ -f $HOME/Downloads/google-cloud-sdk/completion.zsh.inc ]; then . $HOME/Downloads/google-cloud-sdk/completion.zsh.inc; fi
 
-_ZO_DOCTOR=0
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/gsantiago/.local/bin:$PATH"
+# zoxide must stay last (see .shared-rc.sh)
+command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
