@@ -10,7 +10,7 @@ _gs_git_status() {
   local -a n; n=(${=$(print -r -- "$st" | perl ~/.bash_scripts/git.pl)})  # changed conflicts staged untracked ahead behind
   local branch=$(git_current_branch)
   if [[ -z $branch ]]; then branch=$(git rev-parse --short HEAD 2>/dev/null)  # detached HEAD
-  elif (( $+functions[_shorten_branch_name] )); then branch=$(_shorten_branch_name "$branch" 20)  # from ~/.bash_scripts/git-prompt.sh
+  elif (( $+functions[_shorten_branch_name] )); then branch=$(_shorten_branch_name "$branch")  # from ~/.bash_scripts/git-prompt.sh
   fi
   local -i stash=$(git rev-list --walk-reflogs --count refs/stash 2>/dev/null)
   local out="git:(%B%F{yellow}${branch//\%/%%}%b%f"
