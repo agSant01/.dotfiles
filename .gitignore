@@ -3,3 +3,5 @@ gh/.config/gh/hosts.yml
 
 # App-generated state under stowed .local (avoid tracking when using --no-folding)
 bin/.local/state/
+# macOS
+.DS_Store

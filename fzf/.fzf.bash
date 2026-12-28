@@ -7,21 +7,13 @@ fi
 # Auto-completion
 # ---------------
 
-if [[ $(uname) -eq "Darwin" ]]; then
-  [[ $- == *i* ]] && source "$HOME/.fzf/shell/completion.zsh" 2> /dev/null
-else;
-  [[ $- == *i* ]] && source "$HOME/.fzf/shell/completion.bash" 2> /dev/null
-fi
+[[ $- == *i* ]] && source "$HOME/.fzf/shell/completion.bash" 2> /dev/null
 
 # Key bindings
 # ------------
 
 
-if [[ $(uname) -eq "Darwin" ]]; then
-  source "$HOME/.fzf/shell/key-bindings.zsh"
-else;
-  source "$HOME/.fzf/shell/key-bindings.bash"
-fi
+[ -f "$HOME/.fzf/shell/key-bindings.bash" ] && source "$HOME/.fzf/shell/key-bindings.bash"
 
 export FZF_DEFAULT_COMMAND="fd -H --color=always"
 export FZF_CTRL_T_COMMAND="$FZF_CTRL_T_COMMAND"
