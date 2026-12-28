@@ -12,7 +12,7 @@ sub isChanged {
 sub isStaged {
     my ( $index, $workingTree ) = @_;
     return
-         ( $index eq 'A' && $workingTree eq 'A' )
+         ( $index eq 'A' && $workingTree ne 'A' )    # AA is a conflict, not staged
       || ( $index eq 'D' && $workingTree ne 'D' )
       || $index =~ m/[MRC]/;
 }
@@ -57,9 +57,9 @@ foreach my $line (@lines) {
     }
 }
 
-my ( $branch, $upstream, undef, $ahead, undef, $behind ) =
-  ( $BRANCH_INFO =~
-      m/^## (\S+)\.{3}(\S+)?( \[ahead (\d+)\])?( \[behind (\d+)\])?\n?$/g );
+# git prints "[ahead N]", "[behind N]" or "[ahead N, behind M]" after the upstream.
+my ($ahead)  = $BRANCH_INFO =~ m/\[[^]]*ahead (\d+)/;
+my ($behind) = $BRANCH_INFO =~ m/\[[^]]*behind (\d+)/;
 
 my $stringToPrint =
     "$changed $conflict $staged $untracked "
