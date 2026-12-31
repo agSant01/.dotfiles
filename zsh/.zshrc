@@ -199,3 +199,6 @@ if [ -f $HOME/Downloads/google-cloud-sdk/completion.zsh.inc ]; then . $HOME/Down
 
 # zoxide must stay last (see .shared-rc.sh)
 command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
+# cd uses z only when zoxide's hook is live; copies of this function without it
+# (e.g. Claude Code's shell snapshot) fall back to plain cd instead of warning
+cd() { if (( ${chpwd_functions[(Ie)__zoxide_hook]} )); then z "$@"; else builtin cd "$@"; fi; }

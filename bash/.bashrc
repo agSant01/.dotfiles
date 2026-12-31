@@ -153,4 +153,4 @@ fi
 unset color_prompt force_color_prompt
 
 # zoxide must stay last (see .shared-rc.sh)
-command -v zoxide &>/dev/null && eval "$(zoxide init bash)"
+command -v zoxide &>/dev/null && eval "$(zoxide init bash)" && alias cd="z"

@@ -15,8 +15,7 @@ alias cls="clear"
 alias ..="cd .."
 alias ...="cd ../.."
 
-# overriwite cd with z
-alias cd="z"
+# cd -> z is set at the end of .zshrc/.bashrc, right after zoxide init
 
 # some more ls aliases
 alias ll='ls -alF'
