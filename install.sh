@@ -21,7 +21,7 @@ fi
 
 source $HOME/.dotfiles/colors.sh
 
-STOW_FOLDERS=(vim tmux bin nvm yarn bash zsh gh fzf git fdfind perl common)
+STOW_FOLDERS=(vim tmux bin nvm yarn bash zsh gh fzf git fdfind mcp common)
 STOW_DIR="$HOME"
 
 # Pre-create ~/.local dirs so stow --no-folding creates real dirs and only symlinks package files.

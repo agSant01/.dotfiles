@@ -21,3 +21,9 @@
 	better-oneline = format:%C(yellow)%h%C(reset) %C(green)(%ar)%C(reset) %s %C(dim white)- %an%C(reset) %C(auto)%d%C(reset)
 [include]
 	path = ~/.gitconfig-local
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential

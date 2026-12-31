@@ -1,7 +1,10 @@
-# Shared by bash and zsh: NVM, PNPM, fzf, envman, zoxide, cargo.
+# Shared by bash and zsh: NVM, PNPM, fzf, envman, cargo, deno.
 # Source this after .env and .paths (so addToPath etc. exist).
+# Installers append setup to the end of .bashrc/.zshrc: move it here instead.
+# zoxide is NOT here: it must be the last thing each rc file runs.
 
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+[ -f "$HOME/.deno/env" ] && source "$HOME/.deno/env"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && source "$NVM_DIR/nvm.sh"
@@ -27,18 +30,3 @@ fi
 
 # envman
 [ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
-
-# zoxide: zsh on Darwin, else bash (only if zoxide is available)
-if command -v zoxide &>/dev/null; then
-  if [[ -n "$ZSH_VERSION" ]]; then
-    if [[ $(uname) = "Darwin" ]]; then
-      eval "$(zoxide init zsh)"
-    else
-      eval "$(zoxide init bash)"
-    fi
-  else
-    eval "$(zoxide init bash)"
-  fi
-else
-  echo "zoxide not found, skipping zoxide init"
-fi
