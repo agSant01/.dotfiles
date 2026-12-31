@@ -34,42 +34,17 @@ update_git_vars() {
     GIT_BEHIND=${_GIT_CURRENT_STATUS[6]}
 }
 
+# Shorten only really long branch names, keeping the start (type/ticket) and the end
+# (version/suffix) readable: "feature/add-very-long-…-name-here". Pure shell, bash and zsh.
 _shorten_branch_name() {
-    local branch_name="$1"
-    local max_length="${2:-20}"
-
-    # If branch name is short enough, return as-is
-    if [ ${#branch_name} -le "$max_length" ]; then
-        echo "$branch_name"
+    local name="$1" max="${2:-40}"
+    if [ "${#name}" -le "$max" ]; then
+        echo "$name"
         return
     fi
-
-    local shortened_name=""
-
-    # Check if it starts with a date pattern (XX-XX-)
-    if [[ $branch_name =~ ^[0-9]{2}-[0-9]{2}- ]]; then
-        # Extract the date prefix
-        local date_prefix=$(echo "$branch_name" | grep -o '^[0-9]\{2\}-[0-9]\{2\}-')
-        # Get the rest of the branch name
-        local rest_of_name=$(echo "$branch_name" | sed "s/^$date_prefix//")
-
-        # Create initials from the rest (take first letter of each word separated by _ or -)
-        local initials=$(echo "$rest_of_name" | sed 's/[_-]/\n/g' | sed 's/^\(.\).*/\1/' | tr -d '\n' | tr '[:upper:]' '[:lower:]')
-
-        # Create a short hash from the full rest_of_name for uniqueness
-        local hash=$(echo "$rest_of_name" | shasum -a 256 | cut -c1-4)
-        local commit_hash=$(git rev-parse --short HEAD)
-
-        # Combine: date + initials + hash
-        shortened_name="${date_prefix}${initials}-${hash}-${commit_hash}"
-    else
-        # No date prefix, just create initials + hash
-        local initials=$(echo "$branch_name" | sed 's/[_-]/\n/g' | sed 's/^\(.\).*/\1/' | tr -d '\n' | tr '[:upper:]' '[:lower:]')
-        local hash=$(echo "$branch_name" | shasum -a 256 | cut -c1-6)
-        shortened_name="${initials}-${hash}"
-    fi
-
-    echo "$shortened_name"
+    local front=$(( (max - 1) / 2 ))
+    local back=$(( max - 1 - front ))
+    echo "${name:0:$front}…${name: -$back}"  # $-prefixed: zsh would read ":h"/":t" as modifiers
 }
 
 git_super_status() {
@@ -89,7 +64,7 @@ git_super_status() {
             DETACHED_HEAD=$(git rev-parse --short HEAD)
             GIT_BRANCH="detached at $DETACHED_HEAD"
         else
-            GIT_BRANCH=$(_shorten_branch_name "$GIT_BRANCH" 20)
+            GIT_BRANCH=$(_shorten_branch_name "$GIT_BRANCH")
         fi
 
         PROMPT="${THEME_GIT_PROMPT_PREFIX}${THEME_GIT_PROMPT_BRANCH}${GIT_BRANCH}${RESET_COLOR}"

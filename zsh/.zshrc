@@ -20,7 +20,9 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="example"
+# The gs prompt lives in ~/.zsh/themes and is sourced after oh-my-zsh.sh below:
+# shipping it under ~/.oh-my-zsh would make stow create that folder and block the OMZ installer (#4).
+ZSH_THEME=""
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -96,9 +98,11 @@ plugins=(
   virtualenv
   nodenv
   nvm
+  golang
 )
 
 source $ZSH/oh-my-zsh.sh
+[ -f "$HOME/.zsh/themes/gs.zsh-theme" ] && source "$HOME/.zsh/themes/gs.zsh-theme"
 
 # User configuration
 
